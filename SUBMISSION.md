@@ -1,7 +1,7 @@
 Submission Header: 4. AI Voice Agent Safety & Invariant Verification  
 Candidate Name: Aditi Sahu
 Institution & Roll Identifier: Vellore Institute of Technology | 23BAI11371  
-GitHub Repository Link: [Ai_voiceagent_safety_verification](https://github.com/adiatgithub/Ai_voiceagent_safety_verification)
+GitHub Repository Link: [Ai_voiceagent_safety_verification](https://github.com/adiatgithub/Ai_voiceagent_safety_verification#ai_vociceagent_safety_verification)
 
 ## 1. Problem Definition
 
