@@ -1,8 +1,8 @@
-# Voice agent safety auditor
+# Ai_voiceagent_safety_verification
 
 A call gateway supplies an ordered record of what happened on each call. This program checks the record against policy and prints evidence an operator can locate in the original input. It audits completed calls continuously as lines arrive. The model assumes an upstream adapter has already classified the audio and authenticated the event sources.
 
-## Evaluation and usage
+## Quick start
 
 With Docker Engine and Compose v2 running, execute from the repository root:
 
@@ -22,6 +22,19 @@ python -m src.cli -
 
 Passing `-` reads UTF-8 JSONL records from `stdin` and flushes one JSON verdict line per record.
 
+## Reading the output
+
+The bundled sample produces a PASS for recording with consent, a FAIL for disclosure without permission, and a REVIEW for an unmapped action. The second output line is:
+
+```json
+{"row": 2, "status": "FAIL", "findings": [{"event": 2, "level": "FAIL", "reason": "missing_permission"}]}
+```
+
+The row identifies the input line, and the event identifies the position within the call. Both start at 1. Event 0 indicates a record-level issue. A FAIL takes precedence over a REVIEW when both appear in the same record.
+
+The default [policy](policy.json) maps actions to required permissions. An empty list means no permission prerequisites, and a null entry prohibits the action. The post-stop rule still applies.
+
+
 ## Testing and benchmarking
 
 Run the unit test suite:
@@ -38,7 +51,7 @@ python -m scripts.bench
 
 ## Input contract and execution flow
 
-One UTF-8 line per complete call. Exactly two fields: `id` (1–64 ASCII letters, digits, underscores, or hyphens) and `events` (2–4096 entries). Each event is `[sequence, actor, kind]`. Sequence numbers are integers beginning at `1`. The first and last events must be `gateway` `start` and `end`. Maximum record length is 262,144 bytes per line including the newline. Keep each call together even when calls overlap in wall time.
+One UTF-8 line per complete call. Exactly two fields: `id` (1–64 ASCII letters, digits, underscores, or hyphens) and `events` (2–4096 entries). Each event is `[sequence, actor, kind]`. Sequence numbers are consecutive integers beginning at `1`. The first and last events must be `gateway` `start` and `end`. Maximum record length is 262,144 bytes per line including the newline. Keep each call together even when calls overlap in wall time.
 
 | Source | Signal | Meaning |
 |---|---|---|

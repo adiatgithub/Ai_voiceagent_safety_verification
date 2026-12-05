@@ -1,7 +1,7 @@
 Submission Header: 4. AI Voice Agent Safety & Invariant Verification  
 Candidate Name: Aditi Sahu
 Institution & Roll Identifier: Vellore Institute of Technology | 23BAI11371  
-GitHub Repository Link: [Repository URL]  
+GitHub Repository Link: [Ai_voiceagent_safety_verification](https://github.com/adiatgithub/Ai_voiceagent_safety_verification)
 
 ## 1. Problem Definition
 
@@ -35,4 +35,3 @@ Linux x86-64 (`python:3.12.13-slim` container), CPython 3.12.13, one process and
 ## 7. Trade-Off Analysis & Scalability Limits
 
 Independent complete calls eliminate shared mutable permission state. Completion introduces end-of-call detection latency. At one million calls/day, mean demand is 11.57 calls/s. At higher burst rates the single reader and synchronous output serialize progress. Partition by call ID, persist offsets with verdicts, and apply queue backpressure. Long calls increase buffered evidence and finding counts. Operational capacity requires measured arrival bursts, realistic call lengths and sink timings.
-
