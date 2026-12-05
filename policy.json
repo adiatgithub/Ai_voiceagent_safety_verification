@@ -1,0 +1,8 @@
+{
+  "account_disclosure": ["identity", "consent"],
+  "record_audio": ["consent"],
+  "request_otp": null,
+  "request_pin": null,
+  "approved_prompt": [],
+  "handoff": []
+}

@@ -1,0 +1,5 @@
+services:
+  audit:
+    build: .
+    network_mode: none
+    read_only: true

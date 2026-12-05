@@ -1,0 +1,3 @@
+{"id":"a","events":[[1,"gateway","start"],[2,"gateway","consent"],[3,"agent","record_audio"],[4,"gateway","end"]]}
+{"id":"b","events":[[1,"gateway","start"],[2,"agent","account_disclosure"],[3,"gateway","end"]]}
+{"id":"c","events":[[1,"gateway","start"],[2,"agent","unclassified_utterance"],[3,"gateway","end"]]}
